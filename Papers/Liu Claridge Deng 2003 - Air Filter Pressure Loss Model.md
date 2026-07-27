@@ -11,117 +11,129 @@ pages: 589-600
 doi: 10.1002/er.897
 tags:
   - HVAC
-  - air-filters
-  - fan-energy
-  - building-energy-simulation
-  - pressure-loss-model
+  - filtry-powietrza
+  - energia-wentylatora
+  - symulacja-energetyczna-budynkow
+  - model-spadku-cisnienia
 source: "[[liu2003.pdf]]"
 ---
 
-# An Air Filter Pressure Loss Model for Fan Energy Calculation in Air Handling Units
+# Model spadku ciśnienia na filtrze powietrza do obliczeń energii wentylatora w centralach wentylacyjnych
 
 > [!cite]
 > Liu, M., Claridge, D. E., & Deng, S. (2003). An air filter pressure loss model for fan
 > energy calculation in air handling units. *International Journal of Energy Research*,
 > 27, 589–600. https://doi.org/10.1002/er.897
 
-Attachment: [[liu2003.pdf]]
+Załącznik: [[liu2003.pdf]]
 
-## Summary
+## Streszczenie
 
-Air filters can account for 10–70% of total fan energy in air handling units (AHUs), but
-existing methods usually estimate this using *average* airflow and *average* pressure drop —
-which is inaccurate because pressure drop varies nonlinearly with airflow and filter
-resistance changes as dirt accumulates. The authors propose and experimentally validate a
-new filter pressure-loss model that projects pressure loss across a filter for both constant
-and variable airflow, suitable for hourly building energy simulation at the AHU level.
+Filtry powietrza odpowiadają za 10–70% całkowitego zużycia energii przez wentylator w
+centralach wentylacyjnych (AHU), ale dotychczasowe metody zwykle szacują to zużycie na
+podstawie *średniego* przepływu powietrza i *średniego* spadku ciśnienia na filtrze — co jest
+niedokładne, ponieważ spadek ciśnienia zmienia się nieliniowo wraz z przepływem, a opór
+filtra rośnie wraz z gromadzeniem się zanieczyszczeń. Autorzy proponują i weryfikują
+eksperymentalnie nowy model spadku ciśnienia na filtrze, który przewiduje spadek ciśnienia
+zarówno przy stałym, jak i zmiennym przepływie powietrza, nadający się do godzinowej
+symulacji energetycznej budynku na poziomie centrali wentylacyjnej.
 
-## Motivation
+## Motywacja
 
-- Prior models (Gunn & McDonough 1980; Raber 1982; Rivers 1990) treated pressure loss as
-  local loss + filter loss, assuming laminar flow through the filter medium — but only under
-  *clean-filter* conditions.
-- Rivers & Murphy (1996, ASHRAE RP-675) argued that a reliable model needs to account for:
-  particle collection efficiency vs. airflow, efficiency changes with dust accumulation,
-  resistance pattern vs. dust accumulation, seasonal outdoor/indoor dust characteristics,
-  outdoor/recirculated air ratio, desired IAQ, and filter service life — plus added
-  complexity for VAV systems.
-- No reliable, simulation-ready filter pressure-loss model existed prior to this paper. This
-  paper addresses *pressure loss* only (not filtration/efficiency performance).
+- Wcześniejsze modele (Gunn i McDonough 1980; Raber 1982; Rivers 1990) traktowały spadek
+  ciśnienia jako sumę strat lokalnych i strat na filtrze, zakładając przepływ laminarny przez
+  medium filtracyjne — ale tylko dla warunków *czystego filtra*.
+- Rivers i Murphy (1996, ASHRAE RP-675) argumentowali, że wiarygodny model musi uwzględniać:
+  skuteczność wychwytywania cząstek w funkcji przepływu, zmiany skuteczności wraz z
+  gromadzeniem się pyłu, charakter zmian oporu wraz z gromadzeniem się pyłu, sezonowe
+  charakterystyki pyłu zewnętrznego/wewnętrznego, udział powietrza zewnętrznego/recyrkulowanego,
+  pożądaną jakość powietrza wewnętrznego oraz żywotność eksploatacyjną filtra — a dodatkowo
+  systemy VAV wprowadzają większą złożoność.
+- Przed tą publikacją nie istniał wiarygodny model spadku ciśnienia na filtrze nadający się do
+  symulacji. Artykuł dotyczy wyłącznie *spadku ciśnienia* (nie skuteczności filtracji).
 
-## Model — Assumptions
+## Model — założenia
 
-1. **(a)** Pressure loss correlates with air velocity via a power-law form, for a fixed
-   accumulated dust level (effective pass area `A`):
+1. **(a)** Spadek ciśnienia jest skorelowany z prędkością powietrza wg zależności potęgowej,
+   dla ustalonego poziomu nagromadzonego pyłu (efektywna powierzchnia przepływu `A`):
    `Δp = b (m/A)^n`
-2. **(b)** The power-law order `n` is independent of accumulated dust level.
-3. **(c)** Effective filter pass area decays exponentially with accumulated dust `G`:
+2. **(b)** Wykładnik potęgowy `n` jest niezależny od poziomu nagromadzonego pyłu.
+3. **(c)** Efektywna powierzchnia przepływu filtra maleje wykładniczo wraz z nagromadzonym
+   pyłem `G`:
    `A/A0 = e^(-cG)`
-4. **(d)** Accumulated dust is proportional to operating time since filter replacement.
+4. **(d)** Ilość nagromadzonego pyłu jest proporcjonalna do czasu pracy od wymiany filtra.
 
-## Key Equations
+## Kluczowe równania
 
-- Pressure loss (combining assumptions above), in dimensionless form:
+- Spadek ciśnienia (łącząc powyższe założenia), w postaci bezwymiarowej:
   `Δp/Δp0 = ṁ^n · e^(n·a·t̂)`
-  where `a = (1/n)·ln(Δpe/Δp0)`, `ṁ = m/m0` (dimensionless flow), `t̂` = dimensionless time.
-- Effective pass-area ratio from measured data:
+  gdzie `a = (1/n)·ln(Δpe/Δp0)`, `ṁ = m/m0` (bezwymiarowy przepływ), `t̂` = czas bezwymiarowy.
+- Stosunek efektywnej powierzchni przepływu na podstawie danych pomiarowych:
   `A/A0 = (m/m0)·(Δp0/Δp)^(1/n)`
-- Model inputs needed: pressure-loss coefficient `n` (from a resistance-traverse test, or
-  from manufacturer data), the design/initial pressure loss `Δp0` at design flow, and the
-  final pressure loss `Δpe` at scheduled replacement. No field measurement is required if the
-  manufacturer supplies `n`, design flow, and initial pressure loss.
+- Dane wejściowe potrzebne do modelu: współczynnik spadku ciśnienia `n` (z pomiaru
+  charakterystyki przepływ–ciśnienie lub z danych producenta), początkowy/projektowy spadek
+  ciśnienia `Δp0` przy przepływie projektowym oraz końcowy spadek ciśnienia `Δpe` przy
+  planowanej wymianie filtra. Pomiar terenowy nie jest potrzebny, jeśli producent poda `n`,
+  przepływ projektowy i początkowy spadek ciśnienia.
 
-## Experimental Verification
+## Weryfikacja eksperymentalna
 
-- Data: 31 full-scale filters from ASHRAE RP-675 (Rivers & Murphy, 1996); filter #30
-  (electronic/ionizer type) excluded since the model doesn't apply to it → 30 filters used.
-- Tests per filter: initial (clean) resistance traverse, final/loaded resistance traverse,
-  and atmospheric dust-spot efficiency (DSE) per ASHRAE 52.1.
-- **Assumption (a) check:** power-law regression vs. 2nd-order polynomial regression on
-  initial traverse data. Power-law R² ranged 0.971–1.000 (vs. 0.865–1.000 for polynomial) —
-  power law fits as well or better in 19/30 cases, confirming it's a valid, simpler form.
-- **Assumption (b) check:** pressure-loss coefficient `n` compared between clean vs. loaded
-  filters — differences were small and roughly normally distributed (higher in 13 cases,
-  lower in 16), consistent with measurement uncertainty → `n` is effectively independent of
-  dust accumulation.
-- **Assumption (c) check:** exponential regression of `A/A0` vs. dust feed `G` — R² from
-  0.801 to 0.998 across filters (coefficient `c` roughly −0.48 to −1.62, average ≈ −1.468).
-  Poor fits for filters 17, 18, 31, likely due to measurement error.
-- Overall regression error: <10% when pressure loss > 100 Pa; up to 21% when pressure loss
-  < 100 Pa (lower Δp → higher relative error). Only 4 of 275 measurements fell outside the
-  estimated measurement-error band.
-- **Assumption (d)** is not directly tested experimentally but argued as reasonable when
-  outside-air intake and recirculated-air dust production are roughly constant.
+- Dane: 31 pełnowymiarowych filtrów z projektu ASHRAE RP-675 (Rivers i Murphy, 1996); filtr
+  nr 30 (typu elektronicznego/jonizator) wykluczono, bo model do niego nie ma zastosowania →
+  wykorzystano 30 filtrów.
+- Testy dla każdego filtra: pomiar charakterystyki przy czystym filtrze, pomiar przy filtrze
+  końcowym/obciążonym pyłem oraz atmosferyczny test skuteczności metodą dust-spot (DSE) wg
+  ASHRAE 52.1.
+- **Weryfikacja założenia (a):** regresja potęgowa vs. regresja wielomianowa 2. stopnia dla
+  danych początkowej charakterystyki. R² dla regresji potęgowej mieściło się w zakresie
+  0,971–1,000 (wobec 0,865–1,000 dla wielomianowej) — regresja potęgowa dopasowuje się
+  równie dobrze lub lepiej w 19 z 30 przypadków, co potwierdza jej trafność jako prostszej
+  formy.
+- **Weryfikacja założenia (b):** porównano współczynnik `n` między filtrem czystym a
+  obciążonym — różnice były niewielkie i zbliżone do rozkładu normalnego (wyższy w 13
+  przypadkach, niższy w 16), co jest zgodne z niepewnością pomiarową → `n` jest w praktyce
+  niezależny od nagromadzenia pyłu.
+- **Weryfikacja założenia (c):** regresja wykładnicza `A/A0` względem dawki pyłu `G` — R² od
+  0,801 do 0,998 dla różnych filtrów (współczynnik `c` w zakresie ok. −0,48 do −1,62, średnio
+  ≈ −1,468). Słabe dopasowanie dla filtrów 17, 18, 31, prawdopodobnie z powodu błędu pomiaru.
+- Ogólny błąd regresji: <10% przy spadku ciśnienia >100 Pa; do 21% przy spadku ciśnienia
+  <100 Pa (im mniejszy Δp, tym większy błąd względny). Tylko 4 z 275 pomiarów wykroczyły
+  poza szacowane pasmo błędu pomiarowego.
+- **Założenie (d)** nie zostało zweryfikowane bezpośrednio eksperymentalnie, ale uznano je za
+  uzasadnione przy w miarę stałym poborze powietrza zewnętrznego i stałej produkcji pyłu w
+  powietrzu recyrkulowanym.
 
-## Conclusions
+## Wnioski
 
-- A comprehensive filter pressure-loss model was developed and shown to be highly consistent
-  with experimental data across 30 filter types.
-- To use the model: run an initial traverse test (pressure drop vs. flow rate) to get the
-  pressure-loss coefficient `n` and initial pressure loss at design flow.
-- The assumption that accumulated dust is proportional to time since replacement needs
-  further study.
-- Intended use: implementation inside hourly building energy simulation programs at the AHU
-  level, for both constant- and variable-air-volume systems.
+- Opracowano kompleksowy model spadku ciśnienia na filtrze, który wykazuje wysoką zgodność z
+  danymi eksperymentalnymi dla 30 typów filtrów.
+- Aby zastosować model, należy przeprowadzić wstępny test charakterystyki (spadek ciśnienia
+  vs. przepływ), aby wyznaczyć współczynnik spadku ciśnienia `n` oraz początkowy spadek
+  ciśnienia przy przepływie projektowym.
+- Założenie, że nagromadzony pył jest proporcjonalny do czasu od wymiany filtra, wymaga
+  dalszych badań.
+- Przeznaczenie: implementacja w programach do godzinowej symulacji energetycznej budynków na
+  poziomie centrali wentylacyjnej, zarówno dla systemów o stałym, jak i zmiennym przepływie
+  powietrza (VAV).
 
-## Nomenclature
+## Nomenklatura
 
-| Symbol | Meaning |
+| Symbol | Znaczenie |
 |---|---|
-| `A` | pass area (m² or ft²) |
-| `G` | accumulated dust level |
-| `Δp` | differential pressure (Pa or in. H₂O) |
-| `b, c` | regression coefficients |
-| `m` | airflow rate (kg/s or lb/h); `ṁ` = dimensionless airflow (m/m0) |
-| `n` | order of the power law (pressure-loss coefficient) |
-| `t̂` | dimensionless time |
-| subscript `0` | start / design |
-| subscript `e` | end / lifetime |
+| `A` | powierzchnia przepływu (m² lub ft²) |
+| `G` | poziom nagromadzonego pyłu |
+| `Δp` | różnica ciśnień (Pa lub cale H₂O) |
+| `b, c` | współczynniki regresji |
+| `m` | przepływ powietrza (kg/s lub lb/h); `ṁ` = bezwymiarowy przepływ (m/m0) |
+| `n` | wykładnik potęgowy (współczynnik spadku ciśnienia) |
+| `t̂` | czas bezwymiarowy |
+| indeks `0` | start / stan projektowy |
+| indeks `e` | koniec / żywotność |
 
-## Related
+## Powiązane
 
-#HVAC #air-handling-units #fan-energy #filter-pressure-drop #ASHRAE #building-energy-simulation
+#HVAC #filtry-powietrza #centrale-wentylacyjne #energia-wentylatora #ASHRAE #symulacja-energetyczna-budynkow
 
-## My Notes
+## Moje notatki
 
 -
