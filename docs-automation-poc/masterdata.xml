@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  MASTER DATA - jedyne miejsce, w ktorym edytuje sie dane wspoldzielone
+  miedzy dokumentami (URS, DQ, IQ/OQ, raporty z testow).
+
+  Kazdy wezel ponizej jest polaczony (data-bound) z jednym lub wieloma
+  polami (Content Controls) w szablonach .docx w katalogu templates/.
+  Zmiana wartosci tutaj + uruchomienie sync_docs.py aktualizuje
+  wszystkie dokumenty, ktore korzystaja z danego pola.
+-->
+<QualificationData xmlns="urn:qualidoc-schema">
+
+  <DocumentHeader>
+    <ProjectName>System zarządzania danymi laboratoryjnymi LIMS-X</ProjectName>
+    <SystemName>LIMS-X v3.2</SystemName>
+    <DocumentNumber>VAL-2026-0042</DocumentNumber>
+    <Version>1.0</Version>
+    <EffectiveDate>2026-07-29</EffectiveDate>
+    <Author>Dział Zapewnienia Jakości</Author>
+  </DocumentHeader>
+
+  <AcceptanceCriteria>
+    <!-- id jest kluczem uzywanym tez w tabeli testow ponizej,
+         zeby powiazac kryterium z konkretnym testem OQ -->
+    <Criterion id="AC-01">
+      System uniemożliwia zapis wyniku analizy bez podpisu elektronicznego
+      analityka i weryfikatora (kontrola dostępu wg poziomu uprawnień).
+    </Criterion>
+    <Criterion id="AC-02">
+      Każda zmiana danych wynikowych po zatwierdzeniu jest rejestrowana
+      w Audit Trail z datą, godziną, identyfikatorem użytkownika i
+      powodem zmiany.
+    </Criterion>
+    <Criterion id="AC-03">
+      Kopia zapasowa bazy danych wykonywana jest automatycznie raz na
+      dobę, a jej integralność jest weryfikowalna (suma kontrolna).
+    </Criterion>
+  </AcceptanceCriteria>
+
+  <RiskAssessment>
+    <Risk id="R-01" severity="Wysokie">
+      Utrata integralności danych wynikowych wskutek nieautoryzowanej
+      edycji po zatwierdzeniu wyniku.
+    </Risk>
+    <Risk id="R-02" severity="Średnie">
+      Brak możliwości odtworzenia danych po awarii serwera bazy danych.
+    </Risk>
+  </RiskAssessment>
+
+  <TestCases>
+    <!-- criterionRef wskazuje na Criterion/@id z sekcji AcceptanceCriteria
+         powyzej - to pole samo w sobie NIE jest data-bound w tym POC,
+         sluzy tylko sync_docs.py do zbudowania tabeli testow OQ na
+         podstawie aktualnej tresci kryterium -->
+    <TestCase id="OQ-01" criterionRef="AC-01">
+      <TestDescription>
+        Próbować zapisać wynik analizy bez podpisu elektronicznego -
+        oczekiwany błąd walidacji i brak zapisu.
+      </TestDescription>
+    </TestCase>
+    <TestCase id="OQ-02" criterionRef="AC-02">
+      <TestDescription>
+        Zmienić zatwierdzony wynik i zweryfikować wpis w Audit Trail
+        (użytkownik, znacznik czasu, poprzednia/nowa wartość, powód).
+      </TestDescription>
+    </TestCase>
+    <TestCase id="OQ-03" criterionRef="AC-03">
+      <TestDescription>
+        Zweryfikować wykonanie automatycznego backupu i zgodność sumy
+        kontrolnej z plikiem źródłowym.
+      </TestDescription>
+    </TestCase>
+  </TestCases>
+
+</QualificationData>
